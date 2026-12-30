@@ -99,7 +99,7 @@ jobs:
 
           path.write_text(text)
           PY
-      
+
       - name: Compile Kernel
         run: |
           CLANG_ROOT="${GITHUB_WORKSPACE}/toolchains/${CLANG_VERSION}/bin"
@@ -134,10 +134,10 @@ jobs:
             -d CONFIG_TCP_CONG_BIC -d CONFIG_TCP_CONG_WESTWOOD -d CONFIG_TCP_CONG_HTCP
           make O=out olddefconfig
           MLGO_CFLAGS="-mllvm -regalloc-enable-advisor=release"
-          MLGO_LDFLAGS="-Wl,-mllvm,-regalloc-enable-advisor=release"
+          MLGO_LDFLAGS="-mllvm -regalloc-enable-advisor=release"
           make -j$(nproc) O=out \
             KCFLAGS="${MLGO_CFLAGS}" \
-            LDFLAGS_vmlinux="${MLGO_LDFLAGS} -Wl,--thinlto-jobs=$(nproc)" \
+            LDFLAGS_vmlinux="${MLGO_LDFLAGS} --thinlto-jobs=$(nproc)" \
             Image
 
       - name: Make AnyKernel3

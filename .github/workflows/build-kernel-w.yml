@@ -113,6 +113,8 @@ jobs:
 
           cd sm8650
           touch ./.scmversion
+          # sed -i "s|CONFIG_MODULE_SIG_PROTECT=y|CONFIG_MODULE_SIG_PROTECT=n|" arch/arm64/configs/gki_defconfig
+          echo "CONFIG_TMPFS_XATTR=y" >> arch/arm64/configs/gki_defconfig
 
           if [[ -n "${{ inputs.kernel_name }}" ]]; then
             CUSTOM_NAME="${{ inputs.kernel_name }}"
@@ -134,10 +136,10 @@ jobs:
             -d CONFIG_UBSAN -d CONFIG_UBSAN_SANITIZE_ALL -d CONFIG_UBSAN_BOUNDS -d CONFIG_UBSAN_TRAP
           make O=out olddefconfig
           MLGO_CFLAGS="-mllvm -regalloc-enable-advisor=release"
-          MLGO_LDFLAGS="-Wl,-mllvm,-regalloc-enable-advisor=release"
+          MLGO_LDFLAGS="-mllvm -regalloc-enable-advisor=release"
           make -j$(nproc) O=out \
             KCFLAGS="${MLGO_CFLAGS}" \
-            LDFLAGS_vmlinux="${MLGO_LDFLAGS} -Wl,--thinlto-jobs=$(nproc)" \
+            LDFLAGS_vmlinux="${MLGO_LDFLAGS} --thinlto-jobs=$(nproc)" \
             Image
 
       - name: Make AnyKernel3
