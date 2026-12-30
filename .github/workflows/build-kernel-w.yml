@@ -111,8 +111,8 @@ jobs:
           export CC=clang CXX=clang++ HOSTCC=clang HOSTCXX=clang++ LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip
           echo "Using ${CLANG_VERSION}: $(clang --version | head -n 1)"
 
-         # cd sm8650
-         # touch ./.scmversion
+          cd sm8650
+          touch ./.scmversion
          # sed -i "s|CONFIG_MODULE_SIG_PROTECT=y|CONFIG_MODULE_SIG_PROTECT=n|" arch/arm64/configs/gki_defconfig
          # echo "CONFIG_TMPFS_XATTR=y" >> arch/arm64/configs/gki_defconfig
 
@@ -139,7 +139,7 @@ jobs:
           MLGO_LDFLAGS="-Wl,-mllvm,-regalloc-enable-advisor=release"
           make -j$(nproc) O=out \
             KCFLAGS="${MLGO_CFLAGS}" \
-            KLDFLAGS="${MLGO_LDFLAGS} -Wl,--thinlto-jobs=$(nproc)" \
+            LDFLAGS_vmlinux="${MLGO_LDFLAGS} -Wl,--thinlto-jobs=$(nproc)" \
             Image
 
       - name: Make AnyKernel3
