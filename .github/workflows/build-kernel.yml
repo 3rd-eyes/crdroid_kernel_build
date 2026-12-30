@@ -125,7 +125,7 @@ jobs:
           make O=out gki_defconfig vendor/pineapple_GKI.config vendor/oplus/pineapple_GKI.config
           ./scripts/config --file out/.config \
             -d ZRAM -d ZRAM_WRITEBACK -d ZRAM_MEMORY_TRACKING -d ZRAM_DEF_COMP_LZ4 -d ZRAM_DEF_COMP_ZSTD -d ZSWAP \
-            -e ZSMALLOC -e CRYPTO_LZ4 -e CRYPTO_ZSTD -e MEMCOMP --set-str MEMCOMP_DEFAULT_COMPRESSOR "lz4" \
+            -e ZSMALLOC -e CRYPTO_LZ4 -e CRYPTO_LZ4HC -e CRYPTO_ZSTD -e MEMCOMP --set-str MEMCOMP_DEFAULT_COMPRESSOR "lz4" \
             -d LTO_NONE -d LTO_CLANG_FULL -e LTO_CLANG_THIN \
             -e NET_SCH_CAKE -e NET_SCH_DEFAULT -d DEFAULT_PFIFO_FAST -e DEFAULT_FQ_CODEL \
             -e RCU_EXPERT -e RCU_NOCB_CPU -e CONFIG_RCU_NOCB_CPU_DEFAULT_ALL -e CONFIG_RCU_NOCB_CPU_CB_BOOST -e RCU_LAZY -d RCU_LAZY_DEFAULT_OFF -e WQ_POWER_EFFICIENT_DEFAULT \
@@ -137,7 +137,7 @@ jobs:
           MLGO_LDFLAGS="-Wl,-mllvm,-regalloc-enable-advisor=release"
           make -j$(nproc) O=out \
             KCFLAGS="${MLGO_CFLAGS}" \
-            KLDFLAGS="${MLGO_LDFLAGS} -Wl,--thinlto-jobs=$(nproc)" \
+            LDFLAGS_vmlinux="${MLGO_LDFLAGS} -Wl,--thinlto-jobs=$(nproc)" \
             Image
 
       - name: Make AnyKernel3
