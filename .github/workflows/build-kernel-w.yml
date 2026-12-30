@@ -99,7 +99,7 @@ jobs:
 
           path.write_text(text)
           PY
-      
+
       - name: Compile Kernel
         run: |
           CLANG_ROOT="${GITHUB_WORKSPACE}/toolchains/${CLANG_VERSION}/bin"
