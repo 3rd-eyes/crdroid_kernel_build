@@ -1,4 +1,4 @@
-name: Build SM8650 Kernel without KASAN and UBSAN
+name: Build SM8650 Kernel without KASAN
 
 on:
   workflow_dispatch:
@@ -132,8 +132,7 @@ jobs:
             -e CONFIG_TCP_CONG_ADVANCED -e CONFIG_TCP_CONG_BBR -e CONFIG_TCP_CONG_BBR3 -e CONFIG_DEFAULT_BBR3 \
             -e CONFIG_MEMCOMP_DEBUG_STATS -e CONFIG_MQ_IOSCHED_ADIOS -e CONFIG_MQ_IOSCHED_DEFAULT_ADIOS \
             -d CONFIG_TCP_CONG_BIC -d CONFIG_TCP_CONG_WESTWOOD -d CONFIG_TCP_CONG_HTCP \
-            -d CONFIG_KASAN -d CONFIG_KASAN_HW_TAGS -d CONFIG_KASAN_VMALLOC --set-str CMDLINE "console=ttynull stack_depot_disable=on cgroup_disable=pressure kvm-arm.mode=protected bootconfig ioremap_guard" \
-            -d CONFIG_UBSAN -d CONFIG_UBSAN_SANITIZE_ALL -d CONFIG_UBSAN_BOUNDS -d CONFIG_UBSAN_TRAP
+            -d CONFIG_KASAN -d CONFIG_KASAN_HW_TAGS -d CONFIG_KASAN_VMALLOC --set-str CMDLINE "console=ttynull stack_depot_disable=on cgroup_disable=pressure kvm-arm.mode=protected bootconfig ioremap_guard"
           make O=out olddefconfig
           MLGO_CFLAGS="-mllvm -regalloc-enable-advisor=release"
           MLGO_LDFLAGS="-mllvm -regalloc-enable-advisor=release"
